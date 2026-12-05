@@ -1,289 +1,857 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Layered Depth Shuffle Showcase</title>
+  <title>outfit</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
   <style>
-    /* Reset & Base Styling */
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
     }
 
     body {
-      background-color: #eed5b1;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: #4a4a4a;
+      background: #f7f3ee;
+      color: #29251f;
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .showcase {
+      min-height: 100vh;
+      padding: 30px 20px 35px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 100vh;
-      padding: 40px 20px;
+      text-align: center;
     }
 
-    /* Carousel Stage Container */
+    /* INTRO */
+
+    .intro {
+      max-width: 650px;
+      margin-bottom: 28px;
+      animation: introReveal 3.1s ease both;
+    }
+
+    .eyebrow {
+      font-size: 9px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: #9a8068;
+      margin-bottom: 13px;
+    }
+
+    .heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(27px, 2.8vw, 39px);
+      font-weight: 400;
+      line-height: 1.22;
+      letter-spacing: -0.6px;
+    }
+
+    .heading span {
+      color: #a17d60;
+      font-style: italic;
+    }
+
+    .heading-line {
+      width: 40px;
+      height: 1px;
+      background: #b69a7e;
+      margin: 14px auto;
+    }
+
+    .subheading {
+      font-size: 10px;
+      line-height: 1.8;
+      color: #81786f;
+      letter-spacing: 0.3px;
+    }
+
+    /* ORIGINAL CARDS */
+
     .carousel-container {
       position: relative;
       width: 100%;
-      max-width: 1000px;
-      height: 480px;
+      max-width: 1050px;
+      height: 430px;
       display: flex;
-      align-items: center;
       justify-content: center;
-    }
-
-    /* Navigation Arrow Buttons */
-    .arrow-btn {
-      position: absolute;
-      top: 35%;
-      z-index: 10;
-      background: rgba(255, 255, 255, 0.85);
-      border: none;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      cursor: pointer;
-      display: flex;
       align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-      transition: background 0.3s ease, transform 0.2s ease;
+      perspective: 1200px;
     }
 
-    .arrow-btn:hover {
-      background: rgba(255, 255, 255, 1);
-      transform: scale(1.05);
-    }
-
-    .arrow-btn.left-btn { left: 10px; }
-    .arrow-btn.right-btn { right: 10px; }
-
-    .arrow-btn svg {
-      width: 20px;
-      height: 20px;
-      stroke: #666;
-      stroke-width: 2;
-      fill: none;
-    }
-
-    /* Card Wrapper & Smooth Scale Transition */
     .card {
       position: absolute;
-      width: 280px;
-      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), 
-                  opacity 0.6s ease, 
-                  z-index 0.6s step-end;
+      width: 270px;
+      height: 370px;
+      overflow: hidden;
+      background: #e8e0d7;
+      border: 6px solid #fff;
+      border-radius: 17px;
+      box-shadow: 0 12px 35px rgba(65, 49, 35, 0.09);
+
+      transition:
+        transform 0.55s cubic-bezier(.22,.61,.36,1),
+        opacity 0.55s ease,
+        box-shadow 0.55s ease;
     }
 
     .card-img-wrapper {
-      position: relative;
       width: 100%;
-      height: 380px;
-      background-color: #eee;
+      height: 100%;
       overflow: hidden;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      border-radius: 11px;
     }
 
-    .card-img-wrapper img,
-    .card-img-wrapper video {
+    .card img,
+    .card video {
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
-      position: absolute;
-      top: 0;
-      left: 0;
+      transition: transform 0.7s ease;
     }
 
-    .card-img-wrapper video {
-      opacity: 0;
-      transition: opacity 0.4s ease;
+    .card:hover img,
+    .card:hover video {
+      transform: scale(1.045);
     }
 
-    /* When center video is playing */
-    .card.is-playing video {
-      opacity: 1;
-    }
-
-    .card.is-playing img {
-      opacity: 0;
-    }
-
-    .card-title {
-      font-size: 11px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      text-align: center;
-      margin-top: 15px;
-      color: #333;
-    }
-
-    /* Base Positions */
-    .pos-middle {
-      transform: translateX(0) scale(1);
-      z-index: 2;
-      opacity: 1;
+    .card video {
+      background: #e8e0d7;
     }
 
     .pos-left {
-      transform: translateX(-340px) scale(0.92);
+      transform: translateX(-300px);
       z-index: 1;
       opacity: 0.9;
+    }
+
+    .pos-middle {
+      transform: translateX(0);
+      z-index: 3;
+      opacity: 1;
+      box-shadow: 0 20px 45px rgba(65, 49, 35, 0.15);
     }
 
     .pos-right {
-      transform: translateX(340px) scale(0.92);
-      z-index: 1;
+      transform: translateX(300px);
+      z-index: 2;
       opacity: 0.9;
     }
 
-    /* --- SIDE CARDS SHRINK ANIMATION WHILE WALKING --- */
-    .side-shrunk.pos-left {
-      transform: translateX(-340px) scale(0.78); /* Side cards get smaller when center walks */
-      opacity: 0.75;
+    /* FEATHER-LIKE FLOATING MOVEMENT */
+
+    .carousel-container.is-floating .pos-left {
+      animation: featherLeft 3.8s ease-in-out infinite;
+      will-change: transform;
     }
 
-    .side-shrunk.pos-right {
-      transform: translateX(340px) scale(0.78); /* Side cards get smaller when center walks */
-      opacity: 0.75;
+    .carousel-container.is-floating .pos-right {
+      animation: featherRight 4.2s ease-in-out infinite;
+      will-change: transform;
     }
 
-    /* Depth Shuffle Passes */
-    .front-pass {
-      z-index: 3 !important;
-      opacity: 1;
-    }
-
-    .back-pass {
-      z-index: 1 !important;
-      opacity: 0.85;
-    }
-
-    /* Responsive adjustments */
-    @media (max-width: 850px) {
-      .pos-left { transform: translateX(-180px) scale(0.8); }
-      .pos-right { transform: translateX(180px) scale(0.8); }
-      .side-shrunk.pos-left { transform: translateX(-180px) scale(0.68); }
-      .side-shrunk.pos-right { transform: translateX(180px) scale(0.68); }
-      .card { width: 220px; }
-      .card-img-wrapper { height: 300px; }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Carousel Area -->
-  <div class="carousel-container">
-    
-    <!-- Controls -->
-    <button class="arrow-btn left-btn" id="prevBtn" aria-label="Previous Slide">
-      <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-    </button>
-    <button class="arrow-btn right-btn" id="nextBtn" aria-label="Next Slide">
-      <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-    </button>
-
-    <!-- Left Card -->
-    <div id="card-left" class="card pos-left">
-      <div class="card-img-wrapper">
-        <img src="images/a.png" alt="Soft Leather Jackets">
-      </div>
-      <div class="card-title"></div>
-    </div>
-
-    <!-- Center Card -->
-    <div id="card-center" class="card pos-middle">
-      <div class="card-img-wrapper">
-        <img id="center-img" src="images/c.png" alt="Soft Leather Jackets">
-        <video id="center-video" src="images/walk.mp4" muted playsinline loop></video>
-      </div>
-      <div class="card-title"></div>
-    </div>
-
-    <!-- Right Card -->
-    <div id="card-right" class="card pos-right">
-      <div class="card-img-wrapper">
-        <img src="images/b.png" alt="Soft Leather Jackets">
-      </div>
-      <div class="card-title"></div>
-    </div>
-
-  </div>
-
-  <!-- JavaScript Behavior -->
-  <script>
-    const leftCard = document.getElementById('card-left');
-    const rightCard = document.getElementById('card-right');
-    const centerCard = document.getElementById('card-center');
-    const centerVideo = document.getElementById('center-video');
-    const prevBtn = document.getElementById('prevBtn');
-    const nextBtn = document.getElementById('nextBtn');
-
-    let isSwapped = false;
-    let autoTimer;
-    let videoTimer;
-
-    // Trigger video walk & shrink side cards
-    function playCenterVideo() {
-      centerCard.classList.add('is-playing');
-      leftCard.classList.add('side-shrunk');
-      rightCard.classList.add('side-shrunk');
-      
-      centerVideo.currentTime = 0;
-      centerVideo.play().catch(() => {});
-    }
-
-    // Stop video, show static image, and pop side cards back to normal size
-    function stopCenterVideo() {
-      centerCard.classList.remove('is-playing');
-      leftCard.classList.remove('side-shrunk');
-      rightCard.classList.remove('side-shrunk');
-      centerVideo.pause();
-    }
-
-    // Fast Clean Shuffle
-    function executeShuffle() {
-      // 1. Instantly pause video, pop side cards back to normal size, swap to image
-      stopCenterVideo();
-
-      isSwapped = !isSwapped;
-
-      if (isSwapped) {
-        leftCard.className = 'card pos-right front-pass';
-        rightCard.className = 'card pos-left back-pass';
-      } else {
-        leftCard.className = 'card pos-left back-pass';
-        rightCard.className = 'card pos-right front-pass';
+    @keyframes featherLeft {
+      0%, 100% {
+        transform: translateX(-300px) translateY(0) rotate(0deg);
       }
 
-      // 2. After the shuffle motion finishes, start walking & shrinking side cards again
-      clearTimeout(videoTimer);
-      videoTimer = setTimeout(() => {
-        playCenterVideo();
-      }, 650);
+      25% {
+        transform: translateX(-300px) translateY(13px) rotate(-2deg);
+      }
+
+      50% {
+        transform: translateX(-300px) translateY(22px) rotate(-3deg);
+      }
+
+      75% {
+        transform: translateX(-300px) translateY(8px) rotate(-1deg);
+      }
     }
 
-    // 5-second recurring loop
-    function startAutoSlide() {
-      autoTimer = setInterval(executeShuffle, 5000);
+    @keyframes featherRight {
+      0%, 100% {
+        transform: translateX(300px) translateY(0) rotate(0deg);
+      }
+
+      25% {
+        transform: translateX(300px) translateY(9px) rotate(1deg);
+      }
+
+      50% {
+        transform: translateX(300px) translateY(20px) rotate(3deg);
+      }
+
+      75% {
+        transform: translateX(300px) translateY(5px) rotate(1deg);
+      }
     }
 
-    function handleManualClick() {
-      clearInterval(autoTimer);
-      executeShuffle();
-      startAutoSlide();
+    /* VIDEO LABEL */
+
+    .video-label {
+      margin-top: 12px;
+      font-size: 9px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #9a8068;
     }
 
-    // Event Listeners
-    prevBtn.addEventListener('click', handleManualClick);
-    nextBtn.addEventListener('click', handleManualClick);
+    .video-label::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #a17d60;
+      margin-right: 9px;
+      vertical-align: middle;
+    }
 
-    // Initialize
-    startAutoSlide();
-    playCenterVideo();
+    /* FINAL COLLECTION */
+
+    .final-reveal {
+      display: none;
+      width: 100%;
+      max-width: 1050px;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .final-reveal.show {
+      display: flex;
+    }
+
+    .final-eyebrow {
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #9a8068;
+      margin-bottom: 12px;
+    }
+
+    .final-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(27px, 3vw, 38px);
+      font-weight: 400;
+      margin-bottom: 27px;
+    }
+
+    .final-heading span {
+      color: #a17d60;
+      font-style: italic;
+    }
+
+    .final-gallery {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .final-card {
+      width: 270px;
+      height: 370px;
+      flex: 0 1 270px;
+      overflow: hidden;
+      border: 6px solid #fff;
+      border-radius: 17px;
+      background: #e8e0d7;
+      box-shadow: 0 12px 35px rgba(65, 49, 35, 0.10);
+
+      opacity: 0;
+      transform: scale(0.65);
+      transition: box-shadow 0.4s ease;
+    }
+
+    .final-card img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      border-radius: 11px;
+      transition: transform 0.7s ease;
+    }
+
+    .final-card:hover {
+      box-shadow: 0 18px 40px rgba(65, 49, 35, 0.18);
+    }
+
+    .final-card:hover img {
+      transform: scale(1.045);
+    }
+
+    /* FINAL IMAGE ZOOM REVEAL */
+
+    .final-reveal.show .final-card {
+      animation: cardZoomIn 0.95s cubic-bezier(.16,1,.3,1) forwards;
+    }
+
+    .final-reveal.show .final-card:nth-child(1) {
+      animation-delay: 0.05s;
+    }
+
+    .final-reveal.show .final-card:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .final-reveal.show .final-card:nth-child(3) {
+      animation-delay: 0.35s;
+    }
+
+    .final-caption {
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #9a8068;
+      margin-top: 23px;
+    }
+
+    /* FOOTER */
+
+    .footer-note {
+      margin-top: 28px;
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #a69a8e;
+    }
+
+    /* ANIMATIONS */
+
+    @keyframes introReveal {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes cardZoomIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.65);
+      }
+
+      70% {
+        opacity: 1;
+        transform: scale(1.045);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* TABLET */
+
+    @media (max-width: 900px) {
+      .carousel-container {
+        height: 390px;
+      }
+
+      .card {
+        width: 230px;
+        height: 330px;
+      }
+
+      .pos-left {
+        transform: translateX(-250px);
+      }
+
+      .pos-right {
+        transform: translateX(250px);
+      }
+
+      @keyframes featherLeft {
+        0%, 100% {
+          transform: translateX(-250px) translateY(0) rotate(0deg);
+        }
+
+        25% {
+          transform: translateX(-250px) translateY(12px) rotate(-2deg);
+        }
+
+        50% {
+          transform: translateX(-250px) translateY(20px) rotate(-3deg);
+        }
+
+        75% {
+          transform: translateX(-250px) translateY(7px) rotate(-1deg);
+        }
+      }
+
+      @keyframes featherRight {
+        0%, 100% {
+          transform: translateX(250px) translateY(0) rotate(0deg);
+        }
+
+        25% {
+          transform: translateX(250px) translateY(9px) rotate(1deg);
+        }
+
+        50% {
+          transform: translateX(250px) translateY(18px) rotate(3deg);
+        }
+
+        75% {
+          transform: translateX(250px) translateY(5px) rotate(1deg);
+        }
+      }
+
+      .final-gallery {
+        gap: 15px;
+      }
+
+      .final-card {
+        width: 230px;
+        height: 330px;
+        flex-basis: 230px;
+      }
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 600px) {
+      .showcase {
+        padding: 42px 10px 30px;
+      }
+
+      .intro {
+        margin-bottom: 22px;
+      }
+
+      .heading {
+        font-size: clamp(25px, 7vw, 34px);
+      }
+
+      .subheading {
+        font-size: 10px;
+      }
+
+      .carousel-container {
+        height: 290px;
+      }
+
+      .card {
+        width: 28vw;
+        max-width: 155px;
+        min-width: 100px;
+        height: 230px;
+        border-width: 4px;
+        border-radius: 12px;
+      }
+
+      .card-img-wrapper,
+      .final-card img {
+        border-radius: 8px;
+      }
+
+      .pos-left {
+        transform: translateX(-31vw);
+      }
+
+      .pos-right {
+        transform: translateX(31vw);
+      }
+
+      .carousel-container.is-floating .pos-left {
+        animation: featherLeftMobile 3.8s ease-in-out infinite;
+      }
+
+      .carousel-container.is-floating .pos-right {
+        animation: featherRightMobile 4.2s ease-in-out infinite;
+      }
+
+      @keyframes featherLeftMobile {
+        0%, 100% {
+          transform: translateX(-31vw) translateY(0) rotate(0deg);
+        }
+
+        25% {
+          transform: translateX(-31vw) translateY(9px) rotate(-2deg);
+        }
+
+        50% {
+          transform: translateX(-31vw) translateY(16px) rotate(-3deg);
+        }
+
+        75% {
+          transform: translateX(-31vw) translateY(5px) rotate(-1deg);
+        }
+      }
+
+      @keyframes featherRightMobile {
+        0%, 100% {
+          transform: translateX(31vw) translateY(0) rotate(0deg);
+        }
+
+        25% {
+          transform: translateX(31vw) translateY(7px) rotate(1deg);
+        }
+
+        50% {
+          transform: translateX(31vw) translateY(14px) rotate(3deg);
+        }
+
+        75% {
+          transform: translateX(31vw) translateY(4px) rotate(1deg);
+        }
+      }
+
+      .video-label {
+        font-size: 8px;
+      }
+
+      .final-heading {
+        margin-bottom: 20px;
+      }
+
+      .final-gallery {
+        gap: 8px;
+      }
+
+      .final-card {
+        width: 29vw;
+        height: 240px;
+        flex: 1 1 0;
+        min-width: 0;
+        border-width: 4px;
+        border-radius: 12px;
+      }
+
+      .final-caption {
+        margin-top: 18px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .card {
+        min-width: 90px;
+        height: 210px;
+      }
+
+      .carousel-container {
+        height: 260px;
+      }
+
+      .final-card {
+        height: 210px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <main class="showcase">
+
+    <!-- INTRODUCTION -->
+
+    <section class="intro">
+
+      <h1 class="heading">
+        A collection that suits every
+        <span>skin and style,</span>
+        for every season.
+      </h1>
+
+      <div class="heading-line"></div>
+
+      <p class="subheading">
+        Discover pieces that celebrate your individuality.
+        Find the style that feels like you.
+      </p>
+    </section>
+
+
+    <!-- ORIGINAL THREE MODEL CARDS -->
+
+    <section class="carousel-container is-floating" id="carousel">
+
+      <div class="card pos-left" id="card-left">
+        <div class="card-img-wrapper">
+          <img src="images/a.png" alt="Fashion model one">
+        </div>
+      </div>
+
+      <div class="card pos-middle" id="card-center">
+        <div class="card-img-wrapper">
+          <video
+            id="center-video"
+            src="images/walk.mp4"
+            muted
+            playsinline
+            preload="auto">
+          </video>
+        </div>
+      </div>
+
+      <div class="card pos-right" id="card-right">
+        <div class="card-img-wrapper">
+          <img src="images/bb.png" alt="Fashion model three">
+        </div>
+      </div>
+
+    </section>
+
+    <p class="video-label" id="video-label">
+      A little moment of style
+    </p>
+
+
+    <!-- FINAL THREE MODEL IMAGES -->
+
+    <section class="final-reveal" id="final-reveal">
+
+      <p class="final-eyebrow">THE COLLECTION REVEALED</p>
+
+
+
+      <div class="final-gallery">
+
+        <div class="final-card">
+          <img src="images/sr.png" alt="Model wearing the first new outfit">
+        </div>
+
+        <div class="final-card">
+          <img src="images/sl.png" alt="Model wearing the second new outfit">
+        </div>
+
+        <div class="final-card">
+          <img src="images/sm.png" alt="Model wearing the third new outfit">
+        </div>
+
+      </div>
+
+      <p class="final-caption">
+        Made to feel like you
+      </p>
+
+    </section>
+
+
+    <p class="footer-note" id="footer-note">
+      OUTFIT &nbsp; · &nbsp; STYLE IS PERSONAL
+    </p>
+
+  </main>
+
+  <section class="kaira-gallery" aria-labelledby="kaira-gallery-title">
+    <div class="kaira-gallery-heading">
+      <p class="eyebrow">KAIRA STYLE JOURNAL</p>
+      <h2 id="kaira-gallery-title">The <span>Gallery</span></h2>
+      <p>Discover the looks that inspire us.</p>
+    </div>
+    <div class="kaira-gallery-frame">
+      <button class="gallery-arrow" id="gallery-prev" type="button" aria-label="Previous images">&#8592;</button>
+      <div class="kaira-gallery-track" id="gallery-track" aria-live="polite"></div>
+      <button class="gallery-arrow" id="gallery-next" type="button" aria-label="Next images">&#8594;</button>
+    </div>
+    <p class="kaira-gallery-status" id="gallery-status" role="status">Loading the gallery…</p>
+  </section>
+
+  <style>
+    .kaira-gallery { max-width: 1160px; margin: 0 auto; padding: 70px 24px 82px; color: #29251f; }
+    .kaira-gallery-heading { text-align: center; margin-bottom: 28px; }
+    .kaira-gallery-heading .eyebrow { margin-bottom: 10px; }
+    .kaira-gallery-heading h2 { font: 400 clamp(27px, 3vw, 38px)/1.2 'Playfair Display', serif; }
+    .kaira-gallery-heading h2 span { color: #a17d60; font-style: italic; }
+    .kaira-gallery-heading > p:last-child { margin-top: 9px; color: #81786f; font-size: 12px; }
+    .kaira-gallery-frame { display: grid; grid-template-columns: 42px minmax(0,1fr) 42px; align-items: center; gap: 12px; }
+    .kaira-gallery-track { display: grid; grid-auto-columns: calc((100% - 48px)/3); grid-auto-flow: column; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 4px 2px 14px; }
+    .kaira-gallery-track::-webkit-scrollbar { display:none; }
+    .kaira-gallery-card { display:block; min-width:0; color:inherit; text-decoration:none; scroll-snap-align: start; }
+    .kaira-gallery-card img { display:block; width:100%; aspect-ratio: 4/5; object-fit:cover; border-radius:12px; background:#e8e0d7; box-shadow:0 8px 25px rgba(65,49,35,.08); transition:transform .35s ease, box-shadow .35s ease; }
+    .kaira-gallery-card:hover img { transform:translateY(-3px); box-shadow:0 14px 30px rgba(65,49,35,.14); }
+    .kaira-gallery-card span { display:block; margin-top:10px; color:#6e6257; font:14px 'Playfair Display',serif; }
+    .gallery-arrow { width:40px;height:40px;border:1px solid #d9cbbd;border-radius:50%;background:transparent;color:#80664e;font-size:20px;cursor:pointer;transition:background .2s ease; }
+    .gallery-arrow:hover { background:#eee6df; }
+    .gallery-arrow:disabled { opacity:.35;cursor:default; }
+    .kaira-gallery-status { text-align:center; margin-top:12px; color:#81786f; font-size:12px; }
+    @media(max-width:700px) { .kaira-gallery {padding:48px 14px 58px;} .kaira-gallery-frame {grid-template-columns:32px minmax(0,1fr) 32px;gap:7px;} .gallery-arrow {width:32px;height:32px;font-size:17px;} .kaira-gallery-track {grid-auto-columns:calc((100% - 12px)/1.5);gap:12px;} }
+    @media(prefers-reduced-motion:reduce) { .kaira-gallery-track {scroll-behavior:auto;} .kaira-gallery-card img,.gallery-arrow {transition:none;} }
+  </style>
+
+
+  <script>
+
+    const carousel = document.getElementById("carousel");
+    const video = document.getElementById("center-video");
+    const videoLabel = document.getElementById("video-label");
+    const finalReveal = document.getElementById("final-reveal");
+    const footerNote = document.getElementById("footer-note");
+
+    let cards = [
+      document.getElementById("card-left"),
+      document.getElementById("card-center"),
+      document.getElementById("card-right")
+    ];
+
+    let shuffleStarted = false;
+
+
+    // Update card positions.
+
+    function updatePositions() {
+
+      cards.forEach((card, index) => {
+
+        card.classList.remove(
+          "pos-left",
+          "pos-middle",
+          "pos-right"
+        );
+
+        if (index === 0) {
+          card.classList.add("pos-left");
+        }
+
+        else if (index === 1) {
+          card.classList.add("pos-middle");
+        }
+
+        else {
+          card.classList.add("pos-right");
+        }
+
+      });
+
+    }
+
+
+    // Rotate the cards.
+
+    function rotateCards() {
+
+      cards.push(cards.shift());
+
+      updatePositions();
+
+    }
+
+
+    // Start video after the page loads.
+
+    window.addEventListener("load", () => {
+
+      video.play().catch(() => {
+
+        videoLabel.textContent =
+          "Video could not autoplay. Please check your browser settings.";
+
+      });
+
+    });
+
+
+    // Stop floating and start shuffle after video finishes.
+
+    video.addEventListener("ended", () => {
+
+      if (shuffleStarted) return;
+
+      shuffleStarted = true;
+
+      carousel.classList.remove("is-floating");
+
+      startShuffle();
+
+    });
+
+
+    // Shuffle the cards ten times.
+
+    function startShuffle() {
+
+      videoLabel.textContent = "A little change of style...";
+
+      let count = 0;
+      const totalShuffles = 10;
+
+      const shuffleInterval = setInterval(() => {
+
+        rotateCards();
+
+        count++;
+
+        if (count >= totalShuffles) {
+
+          clearInterval(shuffleInterval);
+
+          setTimeout(showFinalImages, 650);
+
+        }
+
+      }, 300);
+
+    }
+
+
+    // Reveal all three final images.
+
+    function showFinalImages() {
+
+      carousel.style.display = "none";
+      videoLabel.style.display = "none";
+      footerNote.style.display = "none";
+
+      finalReveal.classList.add("show");
+
+    }
+
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin/js/config.js"></script>
+  <script>
+    (async () => {
+      const track = document.getElementById('gallery-track');
+      const status = document.getElementById('gallery-status');
+      const prev = document.getElementById('gallery-prev');
+      const next = document.getElementById('gallery-next');
+      const client = window.supabase.createClient(window.KAIRA_SUPABASE_URL, window.KAIRA_SUPABASE_ANON_KEY);
+      const updateArrows = () => { prev.disabled = track.scrollLeft <= 2; next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2; };
+      try {
+        const { data, error } = await client.from('gallery_images').select('id,title,image_url').order('display_order').order('created_at');
+        if (error) throw error;
+        if (!data?.length) { status.textContent = 'Our fashion gallery is coming soon.'; prev.hidden = next.hidden = true; return; }
+        const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+        track.innerHTML = data.map(item => `<a class="kaira-gallery-card" href="gallery-image.html?id=${encodeURIComponent(item.id)}"><img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.title || 'Kaira fashion look')}" loading="lazy">${item.title ? `<span>${escapeHtml(item.title)}</span>` : ''}</a>`).join('');
+        status.textContent = '';
+        prev.addEventListener('click', () => track.scrollBy({left:-track.clientWidth*.8,behavior:'smooth'}));
+        next.addEventListener('click', () => track.scrollBy({left:track.clientWidth*.8,behavior:'smooth'}));
+        track.addEventListener('scroll', updateArrows, {passive:true});
+        window.addEventListener('resize', updateArrows); updateArrows();
+      } catch (error) { status.textContent = 'The gallery is temporarily unavailable.'; console.error('Gallery load failed:', error); }
+    })();
   </script>
 
 </body>

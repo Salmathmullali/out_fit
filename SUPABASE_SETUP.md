@@ -11,7 +11,7 @@ This project remains a static HTML/CSS/JavaScript site. Supabase provides its ho
 5. Create the owner under **Authentication → Users** (do not enable self-registration). Copy that user's UUID and run the final commented `insert into public.admin_users ...` statement from the SQL file with the UUID substituted.
 6. Sign in at `/admin/login.html`.
 
-The SQL creates `products`, an `admin_users` allowlist, RLS policies, and the public-read/owner-write `product-images` Storage bucket. Public product queries return published rows only; authenticated owner operations can manage drafts and published rows. The bucket's object uploads and deletions require the owner role. Public image reads are enabled so product photos can load without exposing upload or delete access.
+The SQL creates `products`, an `admin_users` allowlist, RLS policies, and public-read/owner-write `product-images` and `gallery-images` Storage buckets. Public product queries return published rows only; authenticated owner operations can manage drafts and published rows. Gallery image rows and Storage uploads/deletions require the owner role. Public image reads are enabled so images load without exposing upload or delete access. If Supabase is already set up, rerun the updated `supabase/schema.sql` in the SQL editor to create the gallery table, bucket, and policies; the script is safe to rerun.
 
 ## 2. Run locally
 
@@ -31,5 +31,6 @@ Prices have a required currency selector (GBP, USD, or EUR); no product price or
 
 - The homepage's New Arrivals section shows the latest published products. Best Selling Items and Featured Products show published products explicitly marked for those sections in the admin form. The sections keep Kaira's existing card styles and Swiper behavior.
 - A product detail page uses `product.html?slug=...` and displays its saved affiliate link.
+- Manage fashion gallery images at `/admin/gallery.html`. Each upload is stored in the public `gallery-images` bucket and its title, permanent Storage URL, UUID, and display order are saved in `gallery_images`. Move images with the up/down arrows; the About page follows that order. Each row's **Copy image link** copies a stable `/gallery-image.html?id=...` page URL, and **Open** previews that individual image.
 - The Supabase project and owner account are not configured in this workspace. The web app cannot authenticate or persist products until you complete setup above.
 - Rotate the owner password through Supabase Auth if it is ever exposed. Do not commit private credentials.

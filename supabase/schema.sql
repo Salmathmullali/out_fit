@@ -69,6 +69,40 @@ create policy "Owner update product images" on storage.objects for update to aut
 drop policy if exists "Owner delete product images" on storage.objects;
 create policy "Owner delete product images" on storage.objects for delete to authenticated using (bucket_id = 'product-images' and (select public.is_admin()));
 
+-- About page fashion gallery. The image URL is a public Supabase Storage URL;
+-- the stable row UUID is used by gallery-image.html for its shareable page URL.
+create table if not exists public.gallery_images (
+  id uuid primary key default gen_random_uuid(),
+  title text check (title is null or length(trim(title)) <= 160),
+  image_url text not null,
+  storage_path text not null unique,
+  display_order integer not null default 0,
+  created_at timestamptz not null default now()
+);
+alter table public.gallery_images enable row level security;
+grant select on public.gallery_images to anon, authenticated;
+grant insert, update, delete on public.gallery_images to authenticated;
+drop policy if exists "Public read fashion gallery" on public.gallery_images;
+create policy "Public read fashion gallery" on public.gallery_images for select to anon, authenticated using (true);
+drop policy if exists "Owner insert fashion gallery" on public.gallery_images;
+create policy "Owner insert fashion gallery" on public.gallery_images for insert to authenticated with check ((select public.is_admin()));
+drop policy if exists "Owner update fashion gallery" on public.gallery_images;
+create policy "Owner update fashion gallery" on public.gallery_images for update to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
+drop policy if exists "Owner delete fashion gallery" on public.gallery_images;
+create policy "Owner delete fashion gallery" on public.gallery_images for delete to authenticated using ((select public.is_admin()));
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('gallery-images', 'gallery-images', true, 5242880, array['image/jpeg','image/png','image/webp','image/gif'])
+on conflict (id) do update set public = true, file_size_limit = 5242880, allowed_mime_types = excluded.allowed_mime_types;
+drop policy if exists "Public read gallery images" on storage.objects;
+create policy "Public read gallery images" on storage.objects for select to anon, authenticated using (bucket_id = 'gallery-images');
+drop policy if exists "Owner upload gallery images" on storage.objects;
+create policy "Owner upload gallery images" on storage.objects for insert to authenticated with check (bucket_id = 'gallery-images' and (select public.is_admin()));
+drop policy if exists "Owner update gallery images" on storage.objects;
+create policy "Owner update gallery images" on storage.objects for update to authenticated using (bucket_id = 'gallery-images' and (select public.is_admin())) with check (bucket_id = 'gallery-images' and (select public.is_admin()));
+drop policy if exists "Owner delete gallery images" on storage.objects;
+create policy "Owner delete gallery images" on storage.objects for delete to authenticated using (bucket_id = 'gallery-images' and (select public.is_admin()));
+
 -- After creating the owner in Authentication > Users, replace the UUID below
 -- with that user's ID and run this separately to authorize that single account:
 -- insert into public.admin_users (user_id) values ('OWNER_AUTH_USER_UUID');
